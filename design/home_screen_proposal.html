@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ludo Arena — Home Screen Proposal</title>
+<style>
+  :root{
+    --bg:#0B1026; --bgAlt:#151C45; --card:rgba(255,255,255,.07); --cardSolid:#1B2354;
+    --cardBorder:rgba(255,255,255,.12);
+    --text:#fff; --dim:#B4BBE0; --muted:#7179A6;
+    --primary:#7C5CFF; --gold:#FFC93C; --success:#2ECC71; --danger:#FF4D6D; --info:#45AAF2;
+    --ludoRed:#EF3B4E; --ludoGreen:#1FB860; --ludoYellow:#F8C41D; --ludoBlue:#2F7FF0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  body{
+    background:radial-gradient(1200px 600px at 70% -10%,#2A1F6E 0%,transparent 60%),#0A0D1F;
+    color:var(--text); min-height:100vh; padding:34px 20px 60px;
+  }
+  h1{text-align:center;font-size:26px;font-weight:900;letter-spacing:.5px}
+  .subtitle{text-align:center;color:var(--dim);margin:6px 0 30px;font-size:14px}
+  .compare{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+
+  /* ---------- phone frame ---------- */
+  .phone{
+    width:340px;height:700px;border-radius:44px;background:#05070f;
+    border:3px solid #2A2F4A;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);
+    position:relative;flex-shrink:0;
+  }
+  .notch{width:110px;height:24px;background:#05070f;border-radius:0 0 14px 14px;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5}
+  .screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;
+    background:linear-gradient(160deg,#23185E 0%,#121A4A 45%,#0B1026 100%)}
+  .phone-label{text-align:center;margin-top:14px;font-weight:800;font-size:15px}
+  .phone-sub{text-align:center;color:var(--muted);font-size:12px;margin-top:3px}
+  .current .phone-label{color:var(--dim)}
+  .proposed .phone-label{color:var(--gold)}
+
+  .scroll{height:100%;overflow-y:auto;padding:52px 16px 86px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+
+  /* ---------- shared bits ---------- */
+  .glass{background:var(--card);border:1px solid var(--cardBorder);border-radius:18px;backdrop-filter:blur(6px)}
+  .avatar{width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-size:20px;
+    background:linear-gradient(135deg,#9B7BFF,#6A45F5)}
+  .bell{width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;position:relative;font-size:17px}
+  .dot{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:5px;background:var(--danger);border:2px solid #12183F}
+
+  .tabbar{position:absolute;bottom:0;left:0;right:0;height:64px;background:rgba(10,13,31,.92);
+    border-top:1px solid var(--cardBorder);display:flex;align-items:center;justify-content:space-around;padding:0 8px;z-index:4}
+  .tab{font-size:19px;opacity:.45;text-align:center}
+  .tab span{display:block;font-size:9px;font-weight:700;margin-top:1px}
+  .tab.active{opacity:1;color:var(--gold)}
+
+  /* ================= CURRENT (faithful to code) ================= */
+  .hdr{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+  .hello{color:var(--dim);font-size:12px}
+  .name{font-weight:900;font-size:18px}
+  .hero{border-radius:26px;padding:20px;text-align:center;border:1.5px solid rgba(255,255,255,.25);
+    background:linear-gradient(135deg,#7C5CFF,#4B2BD6 55%,#2A1680);margin-bottom:20px}
+  .tokens{display:flex;gap:5px;justify-content:center;margin-bottom:6px}
+  .token{width:34px;height:34px;border-radius:50% 50% 50% 4px;box-shadow:inset -3px -4px 0 rgba(0,0,0,.25)}
+  .heroTitle{font-size:24px;font-weight:900;letter-spacing:2px}
+  .heroSub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+  .heroBtn{display:inline-block;margin-top:13px;background:var(--gold);color:#3A2600;font-weight:900;font-size:14px;letter-spacing:1px;border-radius:999px;padding:10px 30px}
+  .section{color:var(--dim);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:18px 2px 9px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .tile{border-radius:19px;padding:14px;min-height:112px;border:1px solid rgba(255,255,255,.2);color:#fff;position:relative;overflow:hidden}
+  .tileIcon{width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+  .tileTitle{font-weight:900;font-size:14.5px}
+  .tileSub{font-size:10.5px;color:rgba(255,255,255,.88);font-weight:600;margin-top:2px}
+  .gGreen{background:linear-gradient(135deg,#4BDA88,#14994C)} .gGold{background:linear-gradient(135deg,#FFE08A,#FFB81F)}
+  .gBlue{background:linear-gradient(135deg,#5FA0FF,#1E64D6)} .gRed{background:linear-gradient(135deg,#FF6B7A,#D9263A)}
+  .row{display:flex;align-items:center;gap:12px;padding:14px 16px}
+  .crown{color:var(--gold);font-size:20px}
+  .rowTitle{font-weight:900;font-size:14px} .rowSub{color:var(--dim);font-size:11px;margin-top:2px}
+  .arrow{color:var(--muted);font-size:22px;font-weight:300;margin-left:auto}
+  .stats{display:flex;margin-top:14px;background:rgba(255,255,255,.06);border:1px solid var(--cardBorder);border-radius:19px;padding:12px 0}
+  .stat{flex:1;text-align:center}
+  .statV{color:var(--gold);font-weight:900;font-size:18px} .statL{color:var(--dim);font-size:9.5px;font-weight:700;margin-top:2px}
+
+  /* ================= PROPOSED ================= */
+  .hdrP{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .helloP{color:var(--dim);font-size:12px}
+  .nameP{font-weight:900;font-size:18px}
+  .dateChip{margin-left:auto;display:flex;align-items:center;gap:9px}
+  .chip{font-size:10px;font-weight:800;color:var(--gold);background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.35);border-radius:999px;padding:3px 9px}
+
+  .nextP{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:14px;position:relative;
+    background:linear-gradient(120deg,rgba(255,201,60,.16),rgba(255,255,255,.05));border:1px solid rgba(255,201,60,.4)}
+  .liveBadge{font-size:9px;font-weight:900;letter-spacing:1px;color:#fff;background:var(--danger);border-radius:999px;padding:3px 9px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.5)}50%{box-shadow:0 0 0 6px rgba(255,77,109,0)}}
+  .nextTxt{flex:1} .nextT1{font-size:11px;color:var(--gold);font-weight:800} .nextT2{font-size:13px;font-weight:900;margin-top:2px}
+  .nextGo{color:var(--gold);font-weight:900;font-size:16px}
+
+  .heroP{border-radius:28px;padding:22px 18px 20px;text-align:center;position:relative;overflow:hidden;margin-bottom:18px;
+    background:linear-gradient(140deg,#8A6BFF 0%,#5A36E8 45%,#2A1680 100%);
+    border:1.5px solid rgba(255,255,255,.3);
+    box-shadow:0 14px 34px rgba(90,54,232,.45), inset 0 1px 0 rgba(255,255,255,.35)}
+  .heroP::before{content:'';position:absolute;top:-60%;left:-30%;width:80%;height:220%;transform:rotate(22deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:shine 4s ease-in-out infinite}
+  @keyframes shine{0%,100%{left:-45%}50%{left:60%}}
+  .tokensP{display:flex;gap:7px;justify-content:center;margin-bottom:8px}
+  .tokenP{width:36px;height:36px;border-radius:50% 50% 50% 5px;box-shadow:inset -3px -5px 0 rgba(0,0,0,.28), 0 6px 12px rgba(0,0,0,.35)}
+  .heroTitleP{font-size:25px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .heroSubP{font-size:12px;color:rgba(255,255,255,.85);margin-top:3px}
+  .heroBtnP{display:inline-block;margin-top:14px;background:linear-gradient(180deg,#FFDD75,#FFB81F);color:#3A2600;
+    font-weight:900;font-size:14px;letter-spacing:1px;border-radius:999px;padding:11px 34px;
+    box-shadow:0 8px 18px rgba(255,184,31,.45), inset 0 1px 0 rgba(255,255,255,.7)}
+
+  .gridP{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .tileP{border-radius:20px;padding:14px;min-height:112px;border:1px solid rgba(255,255,255,.22);position:relative;overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.3)}
+  .tileP .glow{position:absolute;width:90px;height:90px;border-radius:50%;top:-30px;right:-24px;background:rgba(255,255,255,.18);filter:blur(2px)}
+  .tileIconP{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.35);
+    display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+
+  .rowP{display:flex;align-items:center;gap:12px;padding:13px 15px;margin-bottom:11px}
+  .tops{display:flex;gap:-6px}
+  .miniAva{width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #12183F;margin-left:-7px}
+  .miniAva:first-child{margin-left:0}
+  .ma1{background:linear-gradient(135deg,#FFDD75,#FFB81F)} .ma2{background:linear-gradient(135deg,#B4BBE0,#8891B8)}
+  .ma3{background:linear-gradient(135deg,#FF9A6B,#D96A2B)}
+
+  .statsP{display:flex;align-items:center;margin-top:2px;background:rgba(255,255,255,.06);border:1px solid var(--cardBorder);border-radius:20px;padding:13px 8px}
+  .ring{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;margin-right:14px}
+  .ringIn{width:40px;height:40px;border-radius:50%;background:#141A40;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--gold)}
+  .ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--gold) 0 68%, rgba(255,255,255,.12) 68% 100%);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+  .statP{flex:1;text-align:center}
+  .statVP{color:var(--gold);font-weight:900;font-size:18px} .statLP{color:var(--dim);font-size:9.5px;font-weight:700;margin-top:2px}
+
+  .tabbarP{position:absolute;bottom:0;left:0;right:0;height:66px;background:rgba(10,13,31,.94);
+    border-top:1px solid var(--cardBorder);display:flex;align-items:center;justify-content:space-around;z-index:4}
+  .tabP{font-size:18px;opacity:.4;text-align:center;position:relative}
+  .tabP span{display:block;font-size:8.5px;font-weight:700;margin-top:1px}
+  .tabP.active{opacity:1;color:var(--gold)}
+  .tabP.active::after{content:'';position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:2px;background:var(--gold)}
+  .playFab{width:52px;height:52px;border-radius:26px;margin-top:-26px;background:linear-gradient(180deg,#FFDD75,#FFB81F);
+    display:flex;align-items:center;justify-content:center;font-size:22px;color:#3A2600;
+    box-shadow:0 10px 22px rgba(255,184,31,.5), inset 0 1px 0 rgba(255,255,255,.7);border:3px solid #0A0D1F}
+
+  /* ---------- annotations ---------- */
+  .notes{max-width:520px;min-width:300px;flex:1}
+  .notes h2{font-size:17px;color:var(--gold);margin-bottom:14px}
+  .note{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+  .num{width:26px;height:26px;border-radius:13px;background:var(--primary);color:#fff;font-weight:900;font-size:13px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .note b{display:block;font-size:13.5px;margin-bottom:2px}
+  .note p{color:var(--dim);font-size:12.5px;line-height:1.45}
+  .footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:36px}
+</style>
+</head>
+<body>
+<h1>Ludo Arena — Home Screen Redesign Proposal</h1>
+<p class="subtitle">Left: current HomeScreen.tsx &nbsp;·&nbsp; Right: proposed redesign &nbsp;·&nbsp; Same theme palette from <code>src/theme/index.ts</code> — no new colors, no new packages</p>
+
+<div class="compare">
+
+  <!-- ============ CURRENT ============ -->
+  <div class="current">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="scroll">
+          <div class="hdr">
+            <div class="avatar">🦁</div>
+            <div><div class="hello">Hello,</div><div class="name">Muzamil</div></div>
+            <div class="bell">🔔<div class="dot"></div></div>
+          </div>
+
+          <div class="hero">
+            <div class="tokens">
+              <div class="token" style="background:var(--ludoRed)"></div>
+              <div class="token" style="background:var(--ludoGreen)"></div>
+              <div class="token" style="background:var(--ludoYellow)"></div>
+              <div class="token" style="background:var(--ludoBlue)"></div>
+            </div>
+            <div class="heroTitle">PLAY ONLINE</div>
+            <div class="heroSub">Get matched with real players in seconds</div>
+            <div class="heroBtn">PLAY NOW</div>
+          </div>
+
+          <div class="section">Game modes</div>
+          <div class="grid">
+            <div class="tile gGreen"><div class="tileIcon">🤖</div><div class="tileTitle">vs Computer</div><div class="tileSub">Practice with bots</div></div>
+            <div class="tile gGold"><div class="tileIcon">🏆</div><div class="tileTitle">Tournaments</div><div class="tileSub">Knockout cups</div></div>
+            <div class="tile gBlue"><div class="tileIcon">👥</div><div class="tileTitle">Create Room</div><div class="tileSub">Play with friends</div></div>
+            <div class="tile gRed"><div class="tileIcon">🔑</div><div class="tileTitle">Join Room</div><div class="tileSub">Enter a room code</div></div>
+          </div>
+
+          <div class="glass row" style="margin-top:4px">
+            <span class="crown">👑</span>
+            <div><div class="rowTitle">Leaderboard</div><div class="rowSub">See the best players</div></div>
+            <span class="arrow">›</span>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="statV">24</div><div class="statL">PLAYED</div></div>
+            <div class="stat"><div class="statV">11</div><div class="statL">WON</div></div>
+            <div class="stat"><div class="statV">46%</div><div class="statL">WIN RATE</div></div>
+            <div class="stat"><div class="statV">2</div><div class="statL">TROPHIES</div></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab active">🏠<span>Home</span></div>
+          <div class="tab">🏆<span>Cups</span></div>
+          <div class="tab">👥<span>Friends</span></div>
+          <div class="tab">👤<span>Profile</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Current home screen</div>
+    <div class="phone-sub">already clean — the proposal refines it, not rebuilds it</div>
+  </div>
+
+  <!-- ============ PROPOSED ============ -->
+  <div class="proposed">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="scroll">
+          <div class="hdrP">
+            <div class="avatar" style="box-shadow:0 0 0 2px var(--gold), 0 0 14px rgba(255,201,60,.45)">🦁</div>
+            <div><div class="helloP">Hello,</div><div class="nameP">Muzamil</div></div>
+            <div class="dateChip"><span class="chip">🔥 3-day streak</span><div class="bell">🔔<div class="dot"></div></div></div>
+          </div>
+
+          <div class="glass nextP">
+            <span class="liveBadge">LIVE</span>
+            <div class="nextTxt"><div class="nextT1">BIIT Cup · Round 2</div><div class="nextT2">Your match is live — tap to play!</div></div>
+            <span class="nextGo">›</span>
+          </div>
+
+          <div class="heroP">
+            <div class="tokensP">
+              <div class="tokenP" style="background:var(--ludoRed)"></div>
+              <div class="tokenP" style="background:var(--ludoGreen)"></div>
+              <div class="tokenP" style="background:var(--ludoYellow)"></div>
+              <div class="tokenP" style="background:var(--ludoBlue)"></div>
+            </div>
+            <div class="heroTitleP">PLAY ONLINE</div>
+            <div class="heroSubP">Get matched with real players in seconds</div>
+            <div class="heroBtnP">PLAY NOW</div>
+          </div>
+
+          <div class="section">Game modes</div>
+          <div class="gridP">
+            <div class="tileP gGreen"><div class="glow"></div><div class="tileIconP">🤖</div><div class="tileTitle">vs Computer</div><div class="tileSub">Practice with bots</div></div>
+            <div class="tileP gGold"><div class="glow"></div><div class="tileIconP">🏆</div><div class="tileTitle">Tournaments</div><div class="tileSub">Knockout cups</div></div>
+            <div class="tileP gBlue"><div class="glow"></div><div class="tileIconP">👥</div><div class="tileTitle">Create Room</div><div class="tileSub">Play with friends</div></div>
+            <div class="tileP gRed"><div class="glow"></div><div class="tileIconP">🔑</div><div class="tileTitle">Join Room</div><div class="tileSub">Enter a room code</div></div>
+          </div>
+
+          <div class="glass rowP" style="margin-top:14px">
+            <span class="crown">👑</span>
+            <div><div class="rowTitle">Leaderboard</div><div class="rowSub">You are ranked #14 this week</div></div>
+            <div class="tops">
+              <div class="miniAva ma1">🥇</div><div class="miniAva ma2">🥈</div><div class="miniAva ma3">🥉</div>
+            </div>
+            <span class="arrow">›</span>
+          </div>
+
+          <div class="statsP">
+            <div class="ring"><div class="ringIn">46%</div></div>
+            <div class="statP"><div class="statVP">24</div><div class="statLP">PLAYED</div></div>
+            <div class="statP"><div class="statVP">11</div><div class="statLP">WON</div></div>
+            <div class="statP"><div class="statVP">2</div><div class="statLP">TROPHIES</div></div>
+          </div>
+        </div>
+        <div class="tabbarP">
+          <div class="tabP active">🏠<span>Home</span></div>
+          <div class="tabP">🏆<span>Cups</span></div>
+          <div class="playFab">▶</div>
+          <div class="tabP">👥<span>Friends</span></div>
+          <div class="tabP">👤<span>Profile</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Proposed redesign</div>
+    <div class="phone-sub">same structure, deeper polish</div>
+  </div>
+
+  <!-- ============ NOTES ============ -->
+  <div class="notes">
+    <h2>What changes, and why</h2>
+    <div class="note"><div class="num">1</div><div>
+      <b>Gold glow on the avatar + streak chip</b>
+      <p>The header becomes personal and rewarding. Streak is a cheap hook that brings players back daily. Avatar ring uses your existing <code>colors.gold</code>.</p>
+    </div></div>
+    <div class="note"><div class="num">2</div><div>
+      <b>Next-match card with LIVE pulse badge</b>
+      <p>The most urgent card on the screen currently looks like every other card. A gold-tinted border, pulsing LIVE badge and chevron make "tap to play now" impossible to miss.</p>
+    </div></div>
+    <div class="note"><div class="num">3</div><div>
+      <b>Hero card depth</b>
+      <p>Layered gradient + soft drop shadow + inner highlight + a slow moving shine sweep + floating token shadows. Reads as "the big button" instantly. Pure styling — same component, same layout.</p>
+    </div></div>
+    <div class="note"><div class="num">4</div><div>
+      <b>Glass icon chips on mode tiles</b>
+      <p>The dark icon boxes become frosted white chips with a highlight edge, plus a soft glow in each tile's corner. Ties the 4 tiles to the glass-card language used elsewhere in the app.</p>
+    </div></div>
+    <div class="note"><div class="num">5</div><div>
+      <b>Leaderboard row previews the top 3</b>
+      <p>Three mini avatars and "You are ranked #14" replace the generic subtitle. The row now shows real content before you tap it.</p>
+    </div></div>
+    <div class="note"><div class="num">6</div><div>
+      <b>Win-rate ring instead of a 4th number</b>
+      <p>A conic-gradient progress ring makes the stats strip scannable at a glance — the number players care about most gets visual weight.</p>
+    </div></div>
+    <div class="note"><div class="num">7</div><div>
+      <b>Center play FAB in the tab bar</b>
+      <p>A raised gold play button in the middle of the bottom tabs opens the Play Online sheet from anywhere — the one-tap path to the app's core action. Gold active-tab indicator included.</p>
+    </div></div>
+  </div>
+</div>
+
+<p class="footer">Static proposal — animations (shine sweep, LIVE pulse) shown here in CSS would be implemented with React Native Animated. No new dependencies required.</p>
+</body>
+</html>

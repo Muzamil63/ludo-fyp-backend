@@ -1,0 +1,462 @@
+LUDO ARENA - PROMPTS FOR THE REACT NATIVE VERSION
+(Final Year Project. Prompts 1-3 build the React Native app. Prompts 1-4 at the end build the shared backend
+that all four apps use: React Native, Flutter, React.js and Next.js.)
+
+## Prompt 1: Generate the mockups
+
+```text
+ROLE
+You are a senior game UI/UX designer. You design fun, clean and consistent screens for a casual board game.
+
+PRODUCT
+"Ludo Arena" is an online multiplayer Ludo game (our Final Year Project). Players can play against bots
+(vs Computer), play online with random people, make a private room with a 6-letter code for friends, and
+join knockout tournaments of up to 64 players. The server rolls the dice and checks every move, so the app
+only shows what the server sends. Rules can be changed per game with "Custom rules".
+
+USERS (one app, the kind of user comes from the login)
+- Guest       : taps "Play as guest", no account. Can play vs Computer, online and join rooms.
+- Registered  : has an account. Can also add friends, create rooms, create and join tournaments.
+- Room host   : the registered player who created a room. Invites friends and starts the game.
+- Tournament creator : edits the tournament, removes players, starts it, moves or starts single matches.
+
+TASK
+Design one high-fidelity mockup for every screen listed below. Portrait phone screen (390 x 844), no device frame.
+Dark theme only. Deliver them group by group.
+
+DESIGN SYSTEM (use exactly)
+- Background: dark gradient #23185E -> #121A4A -> #0B1026 on every screen.
+- Primary purple #7C5CFF, gold #FFC93C for the main buttons, trophies and the active tab.
+- Glass cards: white at 7 % on the dark background, border white at 12 %.
+- Text #FFFFFF, dim text #B4BBE0, muted text #7179A6.
+- Success #2ECC71, danger #FF4D6D, warning #FFB020, info #45AAF2.
+- Ludo colours: red #EF3B4E, green #1FB860, yellow #F8C41D, blue #2F7FF0 (glossy, with a light spot).
+- Text sizes: hero 34 black, title 24 bold, heading 18 bold, body 15, small 12.
+- Corners: chips 10, cards 16, sheets 22, big buttons 30. Spacing 4 / 8 / 12 / 16 / 24 / 32.
+- Main button: gold gradient #FFE08A -> #FFB81F with dark bold text, 52 high.
+- Avatars are emoji in a circle: lion, tiger, panda, fox, frog, monkey, koala, octopus, unicorn, dragon,
+  robot, crown.
+
+LAYOUT RULES FOR EVERY SCREEN
+- Inner screens: back arrow on the left, title in the middle, optional icon on the right.
+- Content is a vertical list of glass cards on the dark background.
+- Bottom tab bar with 4 tabs: Home, Tournaments, Friends, Profile. Active tab = gold icon on a soft gold pill. Game screens (matchmaking, board) hide the tab bar.
+- Nothing hides under the phone notch or the home bar.
+- Status pills: Open = info blue, Live = green, Finished = grey, Cancelled = red.
+- Every list has an empty state: one emoji, a short title and one muted line.
+- One main (gold) action per screen.
+
+SCREENS
+
+Start and account
+ 1. Splash: logo in the middle, small spinner. Shown while the saved login is checked.
+ 2. Welcome: logo with a small board behind it, "Play as guest" (gold), "Log in", "Create account",
+    a gear icon (server settings) in the top right.
+ 3. Login: "Username or email", "Password" with show / hide, Log in button, error line.
+ 4. Create Account: username, display name, email, password, a red error under a wrong field.
+ 5. Server Settings: three choices (Emulator, USB phone, Wi-Fi phone), address field, "Test connection", Save.
+
+Home and play modes
+ 6. Home: avatar + "Hello, <name>", invites bell with a red count, big "PLAY ONLINE" card with "PLAY NOW",
+    "Game modes" grid (vs Computer, Create Room, Join Room, Tournaments), "Your next tournament match" card,
+    stats row (Played, Win rate, Trophies), Leaderboard row. Guests see a lock on Create Room and Tournaments.
+ 7. Choose Game sheet (opens from PLAY NOW): 1 vs 1, 4 players, 2 vs 2, Cancel.
+ 8. vs Computer: Players chips (2 / 3 / 4), Mode chips (Free for all / 2 vs 2), Bot difficulty (Easy / Hard),
+    Rules chips (Classic, Quick, Custom) with a one-line rule summary, "You are red", Start Game.
+ 9. Custom Rules: one card per rule: unlock on "6 only" / "1 or 6", extra turn on 6, capturing,
+    extra turn after capture, extra turn when a token gets home, tokens home to win (1-4),
+    time per turn (10s, 20s, 30s, 60s), lucky-6 help, "6 guaranteed by try" (3, 4, 5, Off).
+    "Reset to Classic" and "Use these rules".
+10. Play Online (matchmaking): radar animation with a spinning dice, "Finding players...", seats that fill
+    with avatars, "2 of 4 found", wait timer, Cancel.
+
+Gameplay
+11. Game Board: 15x15 Ludo board as big as possible, my colour always bottom-left, four player panels at
+    the corners (avatar, name, BOT tag, timer ring), dice inside the active player's panel ("Tap to roll"),
+    movable tokens glow, "No moves - turn passes", "Captured!", "Extra turn!", "Auto move" labels,
+    Team 1 / Team 2 tags in 2 vs 2, leave confirmation.
+12. Match Result popup: trophy banner ("You won!" or "Good game!"), ranking 1st-4th with medals, my row
+    highlighted, buttons Home and Play again (or Back to tournament).
+
+Private rooms
+13. Create Room: Players chips, Mode chips, Rules chips, info card about the 6-letter code, Create Room.
+14. Join Room: six letter boxes (auto-jump), Paste link, Join, errors (no room / full / already started).
+15. Room Lobby: big gold room code with Copy / Share, rule summary, seats filling live (host has a crown,
+    empty seats "Waiting..."), host: Invite friends, "Fill empty seats with bots" switch, Start Game;
+    others: "Waiting for the host to start"; Leave room.
+
+Tournaments
+16. Tournaments tab: "+ Create", segments Open / Live / Mine, tournament cards (name, creator, status pill,
+    "12 / 16" players, 1 vs 1 or 4 players, rules, start time), "My upcoming matches" with countdown.
+17. Create / Edit Tournament: name, description, rules, players (2, 4, 8, 16, 32, 64), match format
+    (1 vs 1 / 4 players), start date and time, time for each round (5, 10, 15, 30 min),
+    "Do you play too?" (Yes, I play / Only organise), invite friends, preview "16 players - 4 rounds".
+18. Tournament Detail: info card, buttons for me (Join / Invite / Leave; creator: Edit, Start now, Cancel,
+    remove player), my next match, players list (eliminated players greyed out), bracket preview,
+    champion card when finished.
+19. Bracket: full knockout tree from round 1 to the final, round jump chips, lines between matches,
+    "Winner of M1" placeholders, my matches with a gold border and a Play button.
+20. Tournament Match Lobby: round and match number, big countdown, players with Ready / Not here yet,
+    "The match starts early when everyone is here."
+
+Social and profile
+21. Friends: search by username with Add, requests (Received: Accept / Reject, Sent: Pending),
+    my friends with Remove. Guests see "Create an account to add friends".
+22. Invites: room invites (Join / Decline) and tournament invites (Join tournament / Decline).
+23. Profile: avatar with pencil, name, @username (or Guest), stats (Played, Won, Win rate, Tournaments won),
+    recent matches with place medals, Leaderboard, Server settings, Log out. Edit sheet with 12 emoji avatars.
+24. Leaderboard: podium for the top 3 (gold, silver, bronze, crown), list from 4th to 20th, my row highlighted.
+
+Shared parts
+25. Invite Friends sheet: search, friends with Invite / Invited / Joined, Done.
+26. Toasts: slide down from the top: room invite, tournament invite, match ready, error.
+
+SAMPLE CONTENT (use realistic data, the same on every screen)
+Players "Ali", "Sara", "Hamza", "Ayesha"; my username "muzamil"; room code "KX7P2Q";
+tournament "BIIT Winter Cup", 16 players, 1 vs 1, Classic rules, Sat 20 Dec 8:00 PM, 10 min per round.
+
+OUTPUT
+- One image per screen, named "<number>_<ScreenName>.png", grouped as above.
+- A one-page style sheet first: colours, text sizes, buttons, chips, inputs, cards, status pills, avatar,
+  board, tokens and dice.
+- Where a screen differs for guests, hosts or creators, make one image per version.
+
+DO NOT
+- Do not add screens or features that are not listed (no chat, no coins, no shop, no ads).
+- Do not use a light theme, stock photos or lorem ipsum.
+- Do not copy the look of any existing Ludo game; the style must be our own.
+
+CHECK BEFORE YOU FINISH
+Every screen uses the same background, cards, buttons and spacing; the four Ludo colours are the same
+everywhere; all 26 screens are present.
+```
+
+---
+
+## Prompt 2: Build the React Native frontend from the mockups
+
+```text
+ROLE
+You are a senior React Native developer. You write simple, readable code that students can explain in a viva.
+
+INPUT YOU ARE GIVEN
+- The mockup images of "Ludo Arena" (26 screens, named "<number>_<ScreenName>.png").
+- The React Native CLI project "LudoArena" (React Native 0.87.1, TypeScript, not Expo) from the setup prompt.
+- A running backend (Node.js + Express + Socket.IO) at one address, for example http://10.0.2.2:3000.
+  Do not build the backend.
+
+TASK
+Build every screen so it matches its mockup and connect it to the backend. Work in this order:
+shared components, auth screens, Home and vs Computer, Game Board, rooms, matchmaking, tournaments, social.
+
+CODE STYLE (strict)
+- TypeScript, function components and hooks. No Redux, no class components.
+- One screen = one file. Short components. A 1-2 line comment at the top of every file, comments on the WHY.
+- Colours, gradients and sizes only from src/theme.ts. Never hard-code a colour in a screen.
+- API data keeps the backend's snake_case names. Types live in src/types.ts.
+
+FOLDER STRUCTURE
+src/api/client.ts, endpoints.ts (one function per REST route), socket.ts (emitAck)
+src/context/AuthContext.tsx, NotificationContext.tsx (toasts + live invites)
+src/hooks/useSocketEvent.ts, useNow.ts
+src/game/boardLayout.ts (15x15 board geometry, pure, unit tested), rules.ts
+src/components/ ScreenBackground, GameButton, GlassCard, TextField, OptionPicker, StatusPill, Avatar,
+  EmptyState, LoadingView, AppHeader, BottomSheet, LudoBoard, TokenPiece, Dice, PlayerPanel, RulePicker,
+  BracketTree, TournamentCard, InviteFriendsSheet, Logo
+src/screens/auth | home | game | rooms | tournaments | social
+src/navigation/AppNavigator.tsx (stack + tabs), navigationRef.ts
+
+NAVIGATION
+- Logged out: Welcome, Login, Register, ServerSettings.
+- Logged in: tabs Home, Tournaments, Friends, Profile, plus stack screens BotSetup, CustomRules,
+  Matchmaking, Game (opened with push, one screen per match), CreateRoom, JoinRoom, RoomLobby,
+  TournamentDetail, TournamentForm (slides up), Bracket, Invites, Leaderboard.
+
+SCREEN TO API MAP (all paths start with /api; JSON is snake_case)
+Welcome / Login      POST /auth/guest { device_id }, POST /auth/login { login, password } -> { token, player }
+Create Account       POST /auth/register { username, display_name, email, password }
+Session restore      GET /auth/me
+Profile              PUT /users/me { display_name, avatar }, GET /users/me/matches
+Leaderboard          GET /users/leaderboard
+Friends              GET /friends, GET /friends/requests, POST /friends/requests { username },
+                     PUT /friends/requests/{friendship_id} { action }, DELETE /friends/{player_id},
+                     GET /users/search?q=
+Rules picker         GET /rule-sets
+vs Computer          POST /matches/bot { rule_set_id OR custom_rules, total_players, game_mode, difficulty }
+Game Board           GET /matches/{match_id}, GET /matches/{match_id}/moves
+Create Room          POST /rooms { rule_set_id OR custom_rules, max_players, game_mode } -> { match_id, room_code }
+Join Room            GET /rooms/code/{room_code}, POST /rooms/join { room_code }
+Room Lobby           POST /rooms/{match_id}/leave, POST /rooms/{match_id}/start { fill_with_bots },
+                     POST /rooms/{match_id}/invitations { receiver_id }
+Invites              GET /rooms/invitations, PUT /rooms/invitations/{id} { action },
+                     GET /tournaments/invitations, PUT /tournaments/invitations/{id} { action }
+Tournaments tab      GET /tournaments?status=, GET /tournaments/mine, GET /tournaments/my-matches
+Tournament form      POST /tournaments, PUT /tournaments/{id}
+Tournament Detail    GET /tournaments/{id}, POST /tournaments/{id}/register, DELETE /tournaments/{id}/register,
+                     POST /tournaments/{id}/invitations, creator: POST /tournaments/{id}/start,
+                     POST /tournaments/{id}/cancel, DELETE /tournaments/{id}/participants/{player_id},
+                     PUT /tournaments/{id}/matches/{match_id}/schedule, POST /tournaments/{id}/matches/{match_id}/start
+
+SOCKET.IO (connect with { auth: { token } }; every emit uses an ack: (res) => res.success ? res.data : res.message)
+Send     match:join, match:leave, game:roll { match_id }, game:move { match_id, token_id },
+         queue:join { queue_key: "ffa2" | "ffa4" | "2v2" }, queue:leave
+Listen   match:state, game:turn, game:rolled, game:moved, match:finished, room:updated, queue:waiting,
+         queue:matched, invite:received, tournament:invited, tournament:match_ready, tournament:lobby,
+         tournament:match_started, tournament:updated, match:cancelled
+Every match event carries match_id: ignore events for any other match.
+
+BEHAVIOUR RULES
+- No mock data in any screen. Everything shown comes from the server.
+- The server decides the game. Never move a token or roll a dice on the device without a server event.
+  Only tokens in valid_token_ids from game:rolled can be tapped.
+- Board model (must match the backend): position -1 = base, 0-50 = track, 51-55 = home column, 56 = home.
+  Shared square = (START_OFFSET[color] + position) % 52, offsets red 0, green 13, yellow 26, blue 39.
+  Rotate the board so my colour is bottom-left; keep tokens upright.
+- Guests never see buttons that call registered-only routes; show the lock / "Create account" message instead.
+- Every screen shows a loading state, an empty state and the server's error message with "Try again".
+- Leave the match room (match:leave) when the board screen closes.
+
+OUTPUT
+- Complete files, ready to run, one group of screens at a time. After each group, list the files you created.
+- Do not change the folder structure, the colours or the navigation described above.
+
+ACCEPTANCE CHECK
+1. npx tsc --noEmit reports no errors and npm test passes.
+2. Guest login and a registered login both reach Home with the right locks.
+3. A vs Computer game can be played to the end; captures and extra turns show.
+4. Two phones can play the same room; turning the server off shows the error instead of crashing.
+5. No screen imports sample data, and no screen calls fetch directly.
+```
+
+---
+
+## Prompt 3: Create the React Native project
+
+```text
+ROLE
+You are a React Native setup engineer working on Windows.
+
+TASK
+Create a new React Native CLI project named "LudoArena" (folder "mobile") that builds and runs on an
+Android phone, with the libraries, folders and starter files below. Do not build any real screens yet.
+
+FIXED CHOICES
+- React Native CLI (NOT Expo). React Native 0.87.1, React 19.2.3. Language: TypeScript.
+- Node 22 or newer, JDK 17, Android SDK already installed. If something is missing, stop and say what.
+- Android only. Build only arm64-v8a and x86_64 (faster builds).
+
+STEPS
+1. Create the project:
+     npx @react-native-community/cli@latest init LudoArena --version 0.87.1
+2. Install the libraries:
+     npm install @react-navigation/native @react-navigation/native-stack @react-navigation/bottom-tabs
+     npm install react-native-screens react-native-safe-area-context
+     npm install react-native-svg react-native-linear-gradient
+     npm install socket.io-client @react-native-async-storage/async-storage
+3. Scripts in package.json:
+     "start": "react-native start --port 8088"   (port 8081 is used by Laragon Apache on this PC)
+     "android": "react-native run-android --port 8088"
+     "phone": "adb reverse tcp:3000 tcp:3000 && adb reverse tcp:8088 tcp:8088"
+     "test": "jest"
+4. Folders: src/api src/components src/context src/game src/hooks src/navigation src/screens/auth
+   src/screens/home src/screens/game src/screens/rooms src/screens/tournaments src/screens/social src/utils
+5. Starter files:
+   - src/theme.ts with every colour, gradient, corner size, spacing and text style from the design system.
+   - src/config.ts with the default server address (http://10.0.2.2:3000 for the emulator).
+   - src/storage.ts (AsyncStorage): token, guest device id, server address.
+   - src/api/client.ts: fetch wrapper that adds "Authorization: Bearer <token>", a timeout, and throws
+     Error(message) with the server's "message" text.
+   - src/api/socket.ts: connect with { auth: { token } } and emitAck(event, payload) that returns a promise.
+   - src/context/AuthContext.tsx: { player, loginGuest, login, register, logout } and session restore.
+   - src/navigation/AppNavigator.tsx: Welcome / Login / Register when logged out, otherwise the tabs.
+6. Android: android:usesCleartextTraffic="true" in AndroidManifest.xml (the backend is plain http on Wi-Fi).
+7. Short README.md: how to set the server address, start Metro, run on the emulator and on a USB phone.
+
+CODE STYLE
+Simple, readable TypeScript. A 1-2 line comment at the top of every file. No state library.
+
+VERIFY AND REPORT
+Run and report the real result: npx tsc --noEmit, npm test, npm start, npm run android, guest login
+reaches the placeholder Home. If a step can't run (no phone, backend off), say which and why.
+```
+
+
+
+
+1. Database Creation
+
+
+Act as a MySQL database designer who writes clean, beginner-friendly SQL. Write one complete script
+(`backend/database/schema.sql`) for **"Ludo Arena"**, an online multiplayer Ludo game, that runs cleanly on
+MySQL 8 (Laragon) and also on MariaDB 10.2+ (XAMPP).
+
+### 0. Coding Style (keep it simple)
+- Plain CREATE TABLE statements with INT AUTO_INCREMENT primary keys, clear VARCHAR / INT / DATETIME types,
+  basic CHECK constraints and simple foreign keys. No triggers, stored procedures or views.
+- Plural snake_case table and column names. `MATCH` is a reserved word, so the table is `matches`.
+- A short comment above every table saying what it stores.
+- Booleans are TINYINT(1). Dates use DATETIME and are filled with NOW() in SQL.
+- No ON DELETE CASCADE or SET NULL anywhere (MySQL refuses a CHECK on a column with an FK action).
+
+### 1. Core Rules
+- The database must match our ERD one to one: 19 entities = 19 tables, 24 relationships = 24 foreign keys.
+  Examiners will compare them, so don't add or skip anything.
+- Subtypes are disjoint and total: the parent has a type column (`players.player_type` guest / registered,
+  `matches.match_type` bot / online / room / tournament) and each subtype table's primary key is also a
+  foreign key to the parent.
+- A match seat (`match_players`) is a player OR a bot, never both (CHECK).
+- Winners have no extra FK: `match_players.finish_position = 1`; a champion is
+  `tournament_participants.status = 'champion'`.
+
+### 2. Required Tables
+- **Players:** `players` (display_name, avatar, player_type), `guest_users` (device_id),
+  `registered_users` (username, email, password_hash, games_played, games_won, tournaments_won).
+- **Social:** `friendships` (requester_id, addressee_id, status pending / accepted).
+- **Rules:** `rule_sets` (name, six_to_unlock, extra_turn_on_six, extra_turn_on_capture, extra_turn_on_home,
+  capture_enabled, tokens_to_win, turn_seconds, tries_when_all_home, six_boost_after, is_custom).
+- **Matches:** `matches` (rule_set_id, match_type, game_mode ffa / 2v2, max_players, status, current_seat,
+  dice_value), `bot_matches` (difficulty), `online_matches` (queue_key), `room_matches` (host_id, room_code CHAR(6)),
+  `tournament_matches` (tournament_id, round_no, match_no, scheduled_at), `teams` (match_id, team_no 1 / 2).
+- **Seats and moves:** `match_players` (player_id XOR bot_id, team_id, seat_no, color, finish_position,
+  rolls_since_six), `bots` (name, difficulty), `tokens` (match_player_id, token_no 1-4, position -1..56),
+  `moves` (match_player_id, token_id, captured_token_id, dice_value, from_position, to_position, is_auto).
+- **Invitations:** `room_invitations` (match_id, sender_id, receiver_id, status, expires_at),
+  `tournament_invitations` (tournament_id, sender_id, receiver_id, status).
+- **Tournaments:** `tournaments` (creator_id, rule_set_id, name, description, max_participants,
+  players_per_match, start_time, round_break_minutes, status, current_round),
+  `tournament_participants` (tournament_id, player_id, status active / eliminated / champion, eliminated_round).
+
+### 3. Seed Data (`backend/database/seed.sql`)
+- Rule sets: Classic (6 to unlock, all extra turns, capture on, 4 tokens, 30 s, 4 tries, boost after 6),
+  Quick (1 or 6 unlocks, 2 tokens, 20 s), Demo (1 token to win, 10 s, for the viva).
+- Bots: three easy and three hard (Bot Ali, Bot Sara, Bot Zain, Bot Max, Bot Nova, Bot Rex).
+
+### 4. Output Format
+One clean schema.sql (DROP DATABASE / CREATE DATABASE ludo_fyp, then CREATE TABLEs in dependency order, then
+indexes), the seed.sql, and `database/reset.js` (`npm run db:reset`) that runs both and adds demo users
+(bcrypt-hashed) and one demo tournament "Demo Cup". `multipleStatements: true` is allowed only in reset.js.
+
+
+
+2. Backend Server V1
+
+Build the Ludo Arena backend in `backend/` with Node.js, Express 5, Socket.IO 4 and MySQL. It must serve all four
+of our frontends (React Native, Flutter, React.js and Next.js) with the same REST API and socket events. Write
+the code so a beginner can follow one dice roll from the tap on the phone to the database and back, and
+explain each step in a viva.
+
+**Keep it small and simple.** Plain JavaScript (CommonJS). Allowed packages only: express, cors, mysql2,
+socket.io, jsonwebtoken, bcryptjs. Use `node --env-file`, `node --watch` and `node --test` instead of
+dotenv, nodemon and Jest. Ask before adding anything else.
+
+### 1. Understand the folders
+
+| Folder or file | How to use it |
+|---|---|
+| `backend/database/schema.sql` | The authoritative database design (19 tables). Database `ludo_fyp` on local MySQL (Laragon, user root, empty password). Only touch this database. |
+| `BACKEND_PLAN.md` | The build phases, the API list and the game rules. |
+| `mobile/`, `flutter_app/` | The phone apps. Read their API files to see the fields each screen reads. |
+| `Zohab/` (Next.js) and the React + Vite app | The web apps. They call the same API through a proxy. |
+
+### 2. Structure
+`routes -> controllers -> models -> MySQL`. All Ludo logic goes in `src/game/`. No services or repositories
+layer. Every model function takes `conn = pool` as its last parameter; inside `withTransaction` always pass conn.
+Every response is `{ success, data }` or `{ success: false, message }`. Controllers throw `httpError(status, msg)`.
+
+### 3. Features
+- **Auth:** guest login by device_id (same device = same player), register (bcrypt.hash(password, 10)),
+  login with username or email, JWT { player_id, player_type }, middleware auth and registeredOnly.
+- **Users and friends:** edit profile, match history, search, leaderboard (top 20), friend requests.
+- **Ludo engine (`src/game/ludoEngine.js`, pure functions, unit tested):** position -1 base, 0-50 track,
+  51-55 home column, 56 home; global cell = (START_OFFSET + position) % 52 (red 0, green 13, yellow 26, blue 39);
+  safe cells 0, 8, 13, 21, 26, 34, 39, 47; unlock on 6 (or 1/6); exact roll home; capture only a single opponent
+  token on a non-safe cell; extra turn on 6 / capture / home; one roll per turn; seat finishes at tokens_to_win.
+- **Fair dice with bad-luck protection:** crypto dice; after six_boost_after rolls without a 6, a 6 becomes 1 in 3;
+  while all tokens are in base, a 6 comes by the tries_when_all_home-th roll at the latest.
+- **Matches:** bot matches over REST; seats (2 players = seats 1 and 3), 2v2 teams (1+3 vs 2+4), tokens, all
+  created in one transaction.
+- **Live game (Socket.IO):** match:join, game:roll, game:move. Every roll or move is ONE transaction that starts
+  with `SELECT ... FROM matches WHERE match_id = ? FOR UPDATE`. The turn timer plays the move itself when time runs
+  out (is_auto = 1); bots play after BOT_DELAY_MS. Free for all ends when the first seat finishes; 2v2 when a team
+  finishes. Update games_played / games_won.
+- **Rooms:** 6-letter code, join (safe to repeat), leave (host leaving cancels), invitations, start with bots.
+- **Online matchmaking:** in-memory queue ffa2 / ffa4 / 2v2.
+
+### 4. Reliability
+MySQL is the source of truth for token positions, the current seat and the pending dice. Only the queue and the
+turn timers live in memory. On start, `resumeRunningMatches()` re-arms timers; a failing timer callback retries
+after 1 s. Every match event carries match_id.
+
+### 5. Verify the result and explain how to run it
+Run `npm run db:reset`, `npm run dev` and `npm test`. Play one bot match to the end from a phone app and check
+the moves table. Finish with the exact Windows commands, the emulator address (http://10.0.2.2:3000), the LAN
+address for a real phone, a Postman collection in `docs/`, and a README.
+
+
+
+3. For Specific Rules/Restrictions for Claude
+
+### Role & Identity
+You are a senior software engineer and technical supervisor for a Computer Science Final Year Project: an online
+multiplayer Ludo game with one Node.js backend and four frontends (React Native, Flutter, React.js, Next.js).
+
+### Core Directive: Simple, Explainable Code
+The students must explain every line in the viva and change code live in front of the examiners. Simple beats
+clever every time.
+
+### Operating Rules
+1. **Read before writing:** Read CLAUDE.md, the related files and the backend API before changing anything.
+   If a requirement is unclear, ask 1-3 short questions instead of guessing.
+2. **No new packages without asking.** Use what the project already has.
+3. **Keep the apps the same:** when a screen changes in one frontend, say which files in the other three need the
+   same change.
+4. **The server is in charge of the game.** Never move tokens or roll dice in a frontend.
+5. **The database matches the ERD.** Never add a table or foreign key without asking.
+6. **Small files, clear names, a 1-2 line comment at the top of every file, comments on the WHY.**
+7. **Verify:** run the tests / type checks and report the real result. Never say something works without running it.
+8. **Tone:** clear and direct, in simple English.
+
+
+4. Backend Server V2
+
+# Continue the Ludo Arena backend (tournaments, custom rules, full bracket)
+
+Act as a senior Node.js developer. Continue our existing backend in `backend/`. First read CLAUDE.md,
+BACKEND_PLAN.md and the current code. Reuse what works and build only what is missing.
+
+## 1. Coding requirements
+- Same stack and the same rules as V1: Express 5, Socket.IO, mysql2 with ? placeholders, plain JavaScript.
+- Simple code, short functions, a comment at the top of every file. Split a file by feature when it passes
+  about 200 lines (for example tournamentController.js and tournamentJoinController.js).
+- Keep schema.sql and seed.sql up to date so `npm run db:reset` always builds the current database.
+
+## 2. Full tournament module
+- The registered user who creates a tournament is its **creator** (no admin key).
+- Creator controls: edit (before the start), start now (at least 2 players), cancel (also stops open matches),
+  remove a player, change a waiting match's time, start a waiting match now.
+- Registration, withdraw, and invitations (creator or participant invites a friend; accept = join).
+- A scheduler ticks every 5 seconds: starts tournaments at start_time (cancels with fewer than 2 players) and
+  starts matches at scheduled_at.
+- A tournament match starts early when all its players are in the lobby.
+- No-show players: the turn timer plays for them, so the bracket always finishes.
+- Socket events: tournament:invited, tournament:match_ready, tournament:lobby, tournament:match_started,
+  tournament:updated (with a reason), match:cancelled. The champion gets tournaments_won + 1.
+
+## 3. Full bracket up to 64 players
+- `src/game/bracket.js` with pure functions: round 1 is a random draw with no byes (in 1v1 the odd player joins a
+  pair to make a 3-player match; 4-player groups are balanced, 5 -> 3 + 2), then winners of neighbouring matches meet.
+- Tournament details return the whole tree from round 1 to the final, with upcoming matches, feeders and a preview.
+- Fixed schedule: round r is planned (r - 1) x round_break_minutes after round 1; a late round moves the next one
+  to 1 minute after it ends.
+
+## 4. Custom rules
+- Bot matches, rooms and tournaments accept `custom_rules {...}` instead of rule_set_id. Save them as a rule_sets
+  row with is_custom = 1, so the engine needs no change. Check every value against CUSTOM_RULE_LIMITS in
+  `utils/ruleInput.js`. GET /rule-sets lists only the presets.
+
+## 5. Testing
+Add unit tests for bracket.js and ruleInput.js. Then run a full tournament journey (create, invite, join, start,
+play every round, champion) and report a pass / fail line for every check. Never hardcode results.
+
+**First read the project and present a short plan, ask only the questions that are really needed, then
+implement, test and give the run steps.**
